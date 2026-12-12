@@ -437,7 +437,7 @@
     if (o.limit != null && o.limit <= ymax) {
       const py = y + pad.t + ih - (ih * o.limit) / ymax;
       D.line(c, x + pad.l, py, x + w - pad.r, py, col.err, 1, [5, 4]);
-      if (o.limitLabel) D.text(c, o.limitLabel, x + w - pad.r - 4, py - 7, { size: 9.5, align: 'right', color: col.err, weight: 700 });
+      if (o.limitLabel) D.text(c, o.limitLabel, x + pad.l + 4, py - 7 < y + pad.t ? py + 8 : py - 7, { size: 9.5, align: 'left', color: col.err, weight: 700 });
     }
   };
   function niceMax(v) {
