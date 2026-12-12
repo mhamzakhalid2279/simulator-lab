@@ -2,8 +2,6 @@
 
 An interactive website that teaches **system design** and **algorithms** by letting you run them. Change a slider, crash a server or draw a wall, and the simulation responds straight away.
 
-**Live site:** https://simulator-lab.netlify.app
-
 ![Home page](docs/screenshots/home.png)
 
 ## What's inside
