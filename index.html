@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator Lab · Learn systems & algorithms by running them</title>
+<meta name="claude:search" content="An interactive course of system design and algorithm simulations. Step through lessons where animated traffic flows through load balancers, caches, message queues, replicated and sharded databases, rate limiters and circuit breakers, and watch sorting, searching and pathfinding algorithms run step by step. Live metrics, charts and sliders respond as you change each simulation. A hands-on system design and algorithms visualizer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%236366f1%27/%3E%3Cpath d=%27M10 10l12 12%27 stroke=%27white%27 stroke-width=%272.5%27/%3E%3Ccircle cx=%2710%27 cy=%2710%27 r=%274%27 fill=%27white%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%274%27 fill=%27white%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('sf-theme');
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Open the course menu" title="Course menu">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+  </button>
+  <a class="brand" href="#home" aria-label="Simulator Lab home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><rect x="3" y="3" width="26" height="26" rx="8" fill="var(--accent)"/><circle cx="11" cy="12" r="3" fill="#fff"/><circle cx="21" cy="20" r="3" fill="#fff"/><path d="M13.5 13.5 18.5 18.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-name">Simulator <b>Lab</b></span>
+  </a>
+  <nav class="track-tabs" id="trackTabs" aria-label="Tracks">
+    <a href="#systems" data-track="systems">Systems</a>
+    <a href="#algorithms" data-track="algorithms">Algorithms</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <button class="search-btn" id="searchBtn" aria-label="Search lessons">
+    <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="search-label">Search lessons…</span>
+    <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle dark theme" title="Toggle theme">
+    <svg class="sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Course menu" aria-hidden="true">
+  <div class="drawer-head">
+    <strong>Course</strong>
+    <span class="drawer-count" id="drawerCount"></span>
+    <button class="icon-btn" id="drawerClose" aria-label="Close the course menu">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<main id="app" tabindex="-1"></main>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="text" placeholder="Search lessons, concepts, algorithms…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="search-results" id="searchResults" role="listbox"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="js/netsim.js"></script>
+<script src="js/lessons/request.js"></script>
+<script src="js/lessons/loadbalancing.js"></script>
+<script src="js/lessons/caching.js"></script>
+<script src="js/lessons/queues.js"></script>
+<script src="js/lessons/replication.js"></script>
+<script src="js/lessons/sharding.js"></script>
+<script src="js/lessons/ratelimit.js"></script>
+<script src="js/lessons/retries.js"></script>
+<script src="js/lessons/bigo.js"></script>
+<script src="js/lessons/sorting.js"></script>
+<script src="js/lessons/searching.js"></script>
+<script src="js/lessons/pathfinding.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>
